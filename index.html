@@ -15,7 +15,7 @@ article{overflow:hidden;border:2px solid #172957;border-radius:25px;box-shadow:0
 aside{margin:40px 0 12px;padding:26px 4%;background:#ffedac;border-radius:26px;border:2px solid;display:grid;grid-template-columns:1fr 200px;align-items:center;gap:16px}aside h2{margin:8px 0}footer{padding:22px 0 40px;font-size:15px}
 @media(max-width:970px){.hero svg{width:36%;height:auto}.hero p{max-width:62%}}
 @media(max-width:680px){header b{font-size:18px}header a:last-child{font-size:13px}.hero{padding:22px 19px 112px}.hero svg{width:220px}.hero p{max-width:none;font-size:16px}.row{margin-top:24px}aside{display:block;padding:22px}aside svg{display:none}h2{font-size:27px}h1{font-size:39px}}
-</style></head><body>
+.info .watch{display:block;background:#b01536;color:white;text-align:center;font-weight:bold;border-radius:15px;padding:12px 0;text-decoration:none;margin:auto 0 9px}.watch:hover{background:#85082a}.watch+.links{margin-top:0}</style></head><body>
 <header><a href="./"><b>✦ Skye <i>Toons</i> Studio</b></a><a href="#hands">Try it off screen ↓</a></header>
 <main><section class="hero"><small>Free activities · Ages 3–6</small><h1>Learning Center</h1><p>Choose a game, color a picture or print a page to take along.</p>
 <svg viewBox="0 0 400 210" aria-hidden="true">
@@ -32,19 +32,22 @@ aside{margin:40px 0 12px;padding:26px 4%;background:#ffedac;border-radius:26px;b
 <footer>Skye Toons Studio · Free for families and classrooms</footer>
 <script>
 const grid=document.querySelector('#games'),seen=new Set()
-function show(slug,title,topic,summary,first=false){
+function show(slug,title,topic,summary,first=false,song=''){
  if(seen.has(slug))return
  const card=document.createElement('article');card.className=slug
  card.innerHTML='<a class="pic"><img alt=""></a><div class="info"><small></small><h3></h3><p></p><div class="links"><a class="play">Play &amp; color →</a><a class="more">Printables</a></div></div>'
  const el=s=>card.querySelector(s)
  el('img').src=slug+'/Pin.png'
  el('small').textContent=topic;el('h3').textContent=title;el('p').textContent=summary
- for(const a of card.querySelectorAll('a')){a.href=slug+'/'+(a.className=='play'?'Color.html':'');a.setAttribute('aria-label',(a.textContent||'Open')+' '+title)}
+ for(const a of card.querySelectorAll('a')){a.href=slug+'/'+(a.className!='more'?'Color.html':'');a.setAttribute('aria-label',(a.textContent||'Open')+' '+title)}
+ if(/^https:\/\/youtu\.be\/[\w-]{11}$/.test(song)){
+  const w=document.createElement('a');w.className='watch';w.href=song;w.target='_blank';w.rel='noopener';w.textContent='▶ Watch on YouTube';w.setAttribute('aria-label','Watch '+title+' on YouTube');card.querySelector('.links').before(w)
+ }
  first?grid.prepend(card):grid.append(card);seen.add(slug)
 }
-show('london-bridge','London Bridge','Counting','Find the missing number, color the bus and build a bridge for a boat.')
-show('shape-freeze','What’s Missing?','Shapes','Spot the shape that disappeared. Take turns hiding shapes at home.')
-show('mix-it-up','Mix It Up!','Colors','Guess what two colors make, then decorate a kite with the fruit friends.')
+show('london-bridge','London Bridge','Counting','Find the missing number, color the bus and build a bridge for a boat.',false,'https://youtu.be/xaQFymH9808')
+show('shape-freeze','What’s Missing?','Shapes','Spot the shape that disappeared. Take turns hiding shapes at home.',false,'https://youtu.be/JzV1Esq9Stk')
+show('mix-it-up','Mix It Up!','Colors','Guess what two colors make, then decorate a kite with the fruit friends.',false,'https://youtu.be/EVfk9sM2kiw')
 async function discover(){
  const opts={credentials:'omit',referrerPolicy:'no-referrer'}
  for(let page=1;;page++){
@@ -58,7 +61,7 @@ async function discover(){
  if(!nav)return
  const doc=new DOMParser().parseFromString(nav[0], 'text/html')
  const d=doc.querySelector('nav').dataset
- if(d.skyetoon&&d.topic&&d.summary)show(r.name,d.skyetoon,d.topic,d.summary,true)
+ if(d.skyetoon&&d.topic&&d.summary)show(r.name,d.skyetoon,d.topic,d.summary,true,d.song)
  }))
  if(repos.length<100)return
  }
