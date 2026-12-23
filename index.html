@@ -16,7 +16,7 @@ aside{margin:40px 0 12px;padding:26px 4%;background:#ffedac;border-radius:26px;b
 @media(max-width:970px){.hero svg{width:36%;height:auto}.hero p{max-width:62%}}
 @media(max-width:680px){header b{font-size:18px}header a:last-child{font-size:13px}.hero{padding:22px 19px 112px}.hero svg{width:220px}.hero p{max-width:none;font-size:16px}.row{margin-top:24px}aside{display:block;padding:22px}aside svg{display:none}h2{font-size:27px}h1{font-size:39px}}
 .info .watch{display:block;background:#b01536;color:white;text-align:center;font-weight:bold;border-radius:15px;padding:12px 0;text-decoration:none;margin:auto 0 9px}.watch:hover{background:#85082a}.watch+.links{margin-top:0}</style></head><body>
-<header><a href="./"><b>✦ Skye <i>Toons</i> Studio</b></a><a href="#hands">Try it off screen ↓</a></header>
+<header><a href="index.html"><b>✦ Skye <i>Toons</i> Studio</b></a><button id="lang"></button><a href="#hands">Try it off screen ↓</a></header>
 <main><section class="hero"><small>Free activities · Ages 3–6</small><h1>Learning Center</h1><p>Choose a game, color a picture or print a page to take along.</p>
 <svg viewBox="0 0 400 210" aria-hidden="true">
 <path fill="#ffffff" d="M28 167a28 28 0 0 1 30-30 45 45 0 0 1 89-1 33 33 0 0 1 28 31Z"/>
@@ -24,53 +24,421 @@ aside{margin:40px 0 12px;padding:26px 4%;background:#ffedac;border-radius:26px;b
 <path d="M150 115C190 181 44 170 84 219" stroke="#172957" stroke-width="3" fill="none"/>
 <g transform="translate(151 74) rotate(-16)" stroke="#172957" stroke-width="2.5" stroke-linejoin="round"><path fill="#ff627a" d="M0-51L48-9 0 60-48-9Z"/><path fill="#ffce33" d="M0-51V-9H-48Z"/><path fill="#8963e4" d="M0-9H48L0 60Z"/></g>
 <path fill="#43c9af" d="M140 210Q280 114 400 171V210Z"/><path fill="#199a94" d="M240 210Q320 158 400 193V210Z"/></svg></section>
-<div class="row"><h2>Pick an activity</h2><span>Printable packs in US Letter &amp; A4</span></div>
+<style>
+#finder{margin:26px 0 0;scroll-margin-top:12px}
+#finder label{display:block;font-weight:900;margin-bottom:8px;font-size:21px}
+#finder input{width:100%;border:2px solid #172957;border-radius:16px;font:inherit;padding:13px;background:white;color:#172957}
+#topics,#pages,.formats{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button,.formats a{background:white;color:#172957;cursor:pointer;padding:9px 15px;border:1px solid #bec7df;border-radius:22px;font:700 16px/1.5 system-ui}
+button[aria-pressed=true],#pages button{color:white;background:#172957;border-color:#172957}
+#pages{justify-content:center;align-items:center;margin:26px 0;gap:18px}
+#pages button:disabled{opacity:.4;cursor:default}
+.formats{margin:0;justify-content:space-around;border-top:1px solid #dee5ef;padding-top:6px}
+.formats a{border:none;padding:9px 5px;font-size:15px}
+#summary{margin:17px 0;font-weight:bold}
+article:focus{outline:4px solid #fb9300;outline-offset:5px}
+#games{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+</style>
+<section id="finder" aria-label="Find activities">
+<label for="query">What would you like to learn?</label>
+<div id="combo"><input maxlength="80" role="combobox" aria-autocomplete="list" aria-controls="suggestions" aria-expanded="false" type="search" id="query" placeholder="Try counting, ducks or kite" autocomplete="off"><ul hidden id="suggestions" role="listbox" aria-label="Search suggestions"></ul></div>
+<div id="topics" role="group" aria-label="Topic"></div>
+<style>
+#lang{margin-left:auto;letter-spacing:0;font-size:15px;color:#5630ad;padding:6px 10px}
+#filters{margin-top:12px;background:#f0ecff;border-radius:15px;padding:10px 14px;color:#382478}
+#filters summary,.lesson summary{font-weight:bold;cursor:pointer}
+#facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;margin:10px 0}
+#facets label{font-size:15px;margin:0}
+#facets select{display:block;width:100%;font:16px system-ui;background:white;color:#172957;border:1px solid #bbb3d6;border-radius:10px;padding:10px;margin-top:4px}
+#handsOnly{display:flex;align-items:center;gap:7px;font-size:16px!important;margin:0!important}
+#handsOnly input{width:21px;height:21px;accent-color:#5630ad}
+#actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#reset{font-size:14px;padding:7px 14px}
+#note,#languageNote{font-size:14px;line-height:1.4;margin:7px 0}
+.info .goal{padding:12px;border-radius:14px;background:#eff8ff;color:#172957}
+.lesson{font-size:15px;color:#284268}.lesson summary{color:#116359;padding:5px 0}
+@media(max-width:500px){header a:last-child{display:none}#facets{grid-template-columns:1fr 1fr}#facets label{min-width:0}#filters{font-size:16px}}
+</style>
+<details id="filters">
+<summary id="filterLabel"></summary>
+<div id="facets"></div>
+<div id="actions"><label id="handsOnly"><input type="checkbox" id="practical"> <span>Montessori-inspired</span></label><button id="reset"></button></div>
+<p id="note"></p>
+</details>
+<p id="languageNote" hidden>Las canciones, los juegos y los PDF están en inglés. Aquí puedes consultar los objetivos y las ideas para casa en español.</p>
+<style>
+@media(max-width:680px){html[lang=es] .hero h1{max-width:calc(100% - 82px);text-wrap:balance}html[lang=es] .hero svg{width:90px}}
+#filters summary{overflow-wrap:anywhere}
+</style>
+
+<div id="tools"><p id="summary" role="status"></p><select id="sort" aria-label="Order activities"><option value="new">Newest first</option><option value="az">A–Z</option></select></div>
+</section>
 <section id="games" aria-label="Activities"></section>
-<noscript><a href="london-bridge/">London Bridge</a> · <a href="shape-freeze/">What’s Missing?</a> · <a href="mix-it-up/">Mix It Up!</a></noscript>
+<nav id="pages" aria-label="Results pages"></nav>
+<style>
+@media(max-width:680px){
+header{padding:12px 0}.hero{padding:16px}.hero p{display:none}.hero svg{width:105px;right:0;bottom:-4px}.hero h1{font-size:clamp(23px,7vw,32px);margin:4px 0}.hero small{font-size:11px}
+#finder{margin-top:15px}#finder label{font-size:18px}#topics{gap:6px;margin-top:10px}#topics button{padding:9px 12px;font-size:15px}#summary{font-size:15px;margin:12px 0}.info{padding:12px 15px;gap:7px}.info p{font-size:15px;line-height:1.35}.info small{padding:2px 10px}.info .play,.info .more,.info .watch{padding:10px 5px}.info h3{font-size:24px}.info .watch{margin-bottom:0}
+}
+</style>
+
+<style>
+#combo{position:relative}
+#suggestions{position:absolute;inset:calc(100% + 5px) 0 auto;z-index:10;background:white;box-shadow:0 10px 25px #17295733;border:2px solid #172957;border-radius:16px;overflow:auto;max-height:min(360px,45dvh);padding:5px;margin:0}
+#suggestions li{display:flex;gap:12px;cursor:pointer;align-items:center;padding:8px;border-radius:11px;font-size:17px}
+#suggestions li+li{border-top:1px solid #e5eaf5}
+#suggestions li:hover,#suggestions li[aria-selected=true]{background:#d6f4ff}
+#suggestions li span:last-child{margin-left:auto;font-size:14px;color:#5630ad}
+.mini{display:grid;place-items:center;background:#fff2b6;border-radius:9px;overflow:hidden;width:68px;height:38px;flex:none;color:#7046bd;font-size:23px}
+.mini img{display:block;width:100%;transform:translateY(-10.55%)}
+#tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0}
+#summary{margin:0;scroll-margin-top:10px}
+#sort{font:700 16px system-ui;color:#172957;padding:10px 6px;border:1px solid #bec7df;background:white;border-radius:13px}
+@media(max-width:540px){#suggestions li{font-size:15px;gap:7px;padding:7px 4px}#suggestions li span:last-child{font-size:12px}.mini{width:53px;height:32px}#summary{font-size:13px}}
+</style>
 <aside id="hands"><div><small>Montessori-inspired · For grown-ups</small><h2>Will the boat fit?</h2><p>Set out two blocks, a strip of sturdy cardboard and a toy boat. Invite your child to build a bridge and slide the boat under it. If it catches, give them time to move the blocks and try again. Let them put the materials away when they finish.</p></div>
 <svg viewBox="0 0 200 135" aria-hidden="true" stroke="#172957" stroke-width="4" stroke-linejoin="round"><path fill="#ff8268" d="M18 44h32v73H18zM150 44h32v73h-32z"/><rect x="7" y="26" width="186" height="18" rx="6" fill="#fff"/><path fill="#36cdc4" d="M63 97h74l-15 20H78Z"/><path fill="#fff" d="M100 55v41H73Z"/><path fill="#a682ff" d="M100 55v41h28Z"/><path d="M8 117h184"/></svg></aside></main>
 <footer>Skye Toons Studio · Free for families and classrooms</footer>
 <script>
-const grid=document.querySelector('#games'),seen=new Set()
-function show(slug,title,topic,summary,first=false,song=''){
- if(seen.has(slug))return
+function show(slug,title,topic,summary,record,song=''){
+ 
  const card=document.createElement('article');card.className=slug
  card.innerHTML='<a class="pic"><img alt=""></a><div class="info"><small></small><h3></h3><p></p><div class="links"><a class="play">Play &amp; color →</a><a class="more">Printables</a></div></div>'
  const el=s=>card.querySelector(s)
- el('img').src=slug+'/Pin.png'
+ el('img').src=record.assets+'Pin.png'
  el('small').textContent=topic;el('h3').textContent=title;el('p').textContent=summary
  for(const a of card.querySelectorAll('a')){a.href=slug+'/'+(a.className!='more'?'Color.html':'');a.setAttribute('aria-label',(a.textContent||'Open')+' '+title)}
  if(/^https:\/\/youtu\.be\/[\w-]{11}$/.test(song)){
   const w=document.createElement('a');w.className='watch';w.href=song;w.target='_blank';w.rel='noopener';w.textContent='▶ Watch on YouTube';w.setAttribute('aria-label','Watch '+title+' on YouTube');card.querySelector('.links').before(w)
  }
- first?grid.prepend(card):grid.append(card);seen.add(slug)
-}
-show("ant-march", "Ant March", "Counting in order", "Count ten marching ants and color the picnic parade.", false, "https://youtu.be/fqqY_H_uXT0")
-show("bingo", "BINGO", "Letters", "Spell the puppy’s name with five paw prints. Then color BINGO!", false, "https://youtu.be/Tpgd6dlGyY4")
-show("five-little-ducks", "Five Little Ducks", "Counting down", "Bring the ducklings home one by one. How many are left on the pond?", false, "https://youtu.be/On-e1iGscBQ")
-show("i-spy-abc", "I Spy ABC", "Alphabet", "Match three fruit friends to their first letters. Can you find M, S and W?", false, "https://youtu.be/eOFuQdVwf9c")
-show("count-the-stars", "Count the Stars", "Counting to 10", "Light up ten stars, then color your own night sky.", false, "https://youtu.be/S7yxty2J2zo")
-show("wheels-on-the-bus", "Wheels on the Bus", "Vehicles", "Find the wheel, door and wiper. Give the bus a new paint job.", false, "https://youtu.be/_3hhq0qbz1c")
-show('london-bridge','London Bridge','Counting','Find the missing number, color the bus and build a bridge for a boat.',false,'https://youtu.be/xaQFymH9808')
-show('shape-freeze','What’s Missing?','Shapes','Spot the shape that disappeared. Take turns hiding shapes at home.',false,'https://youtu.be/JzV1Esq9Stk')
-show('mix-it-up','Mix It Up!','Colors','Guess what two colors make, then decorate a kite with the fruit friends.',false,'https://youtu.be/EVfk9sM2kiw')
-async function discover(){
+
+return card}
+async function discoverNew(catalog){
+ if(location.hostname!=='skyetoonsstudio.github.io')return []
+ const seen=new Set(catalog.activities.map(x=>x.slug)),found=[]
  const opts={credentials:'omit',referrerPolicy:'no-referrer'}
- for(let page=1;;page++){
- const response=await fetch('https://api.github.com/users/SkyeToonsStudio/repos?per_page=100&page='+page,opts)
- if(!response.ok)return
- const repos=await response.json()
- await Promise.allSettled(repos.filter(r=>r.has_pages&&!r.archived&&!seen.has(r.name)&&/^[a-z0-9-]+$/.test(r.name)).map(async r=>{
- const res=await fetch('/'+r.name+'/',{...opts,redirect:'error'})
- if(!res.ok)return
- const nav=(await res.text()).match(/<nav id="studio-path" [^>]+>/)
- if(!nav)return
- const doc=new DOMParser().parseFromString(nav[0], 'text/html')
- const d=doc.querySelector('nav').dataset
- if(d.skyetoon&&d.topic&&d.summary)show(r.name,d.skyetoon,d.topic,d.summary,true,d.song)
+ for(let page=1;page<=20;page++){
+  const response=await fetch('https://api.github.com/users/SkyeToonsStudio/repos?sort=created&direction=desc&per_page=100&page='+page,opts)
+  if(!response.ok)break
+  const repos=await response.json()
+  const missing=repos.filter(r=>r.has_pages&&!r.archived&&!seen.has(r.name)&&/^[a-z0-9-]+$/.test(r.name))
+  for(let i=0;i<missing.length;i+=4){
+   await Promise.allSettled(missing.slice(i,i+4).map(async ({name})=>{
+    const res=await fetch('/'+name+'/',{...opts,redirect:'error'})
+    if(!res.ok)return
+    const match=(await res.text()).match(/<script type="application\/json" id="studio-record">([^<]+)<\/script>/)
+    if(!match)return
+    const x=JSON.parse(match[1])
+    if(x.slug!==name||x.assets!==name+'/'||!/^https:\/\/youtu\.be\/[\w-]{11}$/.test(x.song)||
+     ![x.title,x.category,x.topic,x.summary].every(s=>typeof s==='string'&&s.length)||
+     ![x.tags,x.cast,x.pdf].every(Array.isArray)||x.pdf.length!==2||!x.pdf.every(s=>/^[\w .-]+\.pdf$/.test(s)))return
+    if(!seen.has(name)){seen.add(name);found.push(x)}
+   }))
+  }
+  if(repos.length<100)break
+ }
+ return found
+}
+async function loadCatalog(){
+ if(location.protocol!=='file:')try{
+  const r=await fetch('catalog.json',{cache:'no-cache'})
+  if(r.ok){
+   const data=await r.json()
+   if(data.version===1&&Array.isArray(data.activities)&&data.activities.length&&data.activities.every(x=>/^[a-z0-9-]+$/.test(x.slug)&&typeof x.title==='string'&&Array.isArray(x.cast)&&Array.isArray(x.pdf)))return data
+  }
+ }catch{}
+ return new Promise((resolve,reject)=>{
+  const file=document.createElement('script')
+  file.onload=()=>resolve(window.offlineLibrary)
+  file.onerror=()=>{document.getElementById('summary').textContent='Library unavailable. Please reload.';reject(new Error('No catalog available'))}
+  file.src='./offline.js'
+  document.head.append(file)
+ })
+}
+function makeSearch(catalog,clean){
+ const tokens=s=>clean(s).split(' ').filter(Boolean)
+ const synonyms=new Map()
+ for(const family of catalog.synonyms)for(const word of family)synonyms.set(clean(word),family.map(clean))
+ const index=new Map(catalog.activities.map(x=>{
+  const main=clean([x.title,x.slug].join(' '))
+  const fields=[main,clean([x.category,x.topic,...x.cast,...x.cast.flatMap(n=>catalog.characters[n]||[])].join(' ')),clean([...x.tags,x.lesson?.es,x.lesson?.skill,...(x.lesson?.seasons||[]),x.lesson?.hands?'Montessori':''].join(' ')),clean(x.summary+' printable coloring pages game song')]
+  return [x,fields.map(tokens)]
  }))
- if(repos.length<100)return
+ function near(a,b){
+  if(a.length<4||b.length<4||Math.abs(a.length-b.length)>1)return false
+  if(a.length>b.length)return near(b,a)
+  let i=0
+  while(i<a.length&&a[i]===b[i])i++
+  if(a.length!==b.length)return a.slice(i)===b.slice(i+1)
+  return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
+ }
+ function strength(term,word){
+  if(word===term)return 100
+  if(word.startsWith(term))return 85
+  if(synonyms.get(term)?.includes(word))return 72
+  if(term.length>=3&&word.includes(term))return 57
+  if(near(term,word))return 34
+  return 0
+ }
+ function rank(x,query){
+  if(!query)return 1
+  const fields=index.get(x)
+  let score=0
+  for(const term of tokens(query)){
+   let best=0
+   for(let i=0;i<fields.length;i++)for(const w of fields[i]){
+    const s=strength(term,w)
+    if(s)best=Math.max(best,s-i*7)
+   }
+   if(!best)return 0
+   score+=best
+  }
+  return score+(clean(x.title)===query?100:0)
+ }
+ return {rank,strength}
+}
+
+async function start(){const catalog=await loadCatalog();const library=catalog.activities;
+const get=id=>document.getElementById(id),grid=get('games'),input=get('query'),limit=9
+const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim()
+const categories=["All",...new Set(library.map(x=>x.category).sort())]
+const spanish=new URLSearchParams(location.hash.slice(1)).get('lang')==='es'
+const tr=(en,es)=>spanish?es:en
+const terms={All:'Todo',Letters:'Letras',Counting:'Conteo',Vehicles:'Vehículos',Colors:'Colores',Shapes:'Figuras',Spring:'Primavera',Summer:'Verano',Fall:'Otoño',Winter:'Invierno',Starter:'Inicial',Practice:'Práctica',Challenge:'Reto',Prediction:'Predicción','Spatial reasoning':'Razonamiento espacial','Letter order':'Orden de letras','Counting down':'Cuenta regresiva','Visual memory':'Memoria visual','Initial letters':'Letras iniciales','One-to-one counting':'Contar uno a uno',Vocabulary:'Vocabulario',Topic:'Tema',Character:'Personaje'}
+const local=k=>spanish?terms[k]||k:k
+const label=(selector,text)=>document.querySelector(selector).textContent=text
+if(spanish){
+ document.documentElement.lang='es'
+ document.title='Centro de aprendizaje | Skye Toons'
+ label('header a:last-child','En casa ↓')
+ label('.hero small','Actividades gratis · De 3 a 6 años')
+ label('h1','Centro de aprendizaje')
+ label('.hero p','Busca un juego, colorea o imprime una actividad.')
+ label('#finder label','¿Qué quieres aprender?')
+ input.placeholder='Prueba patos, letras o números'
+ label('#hands small','Inspiración Montessori · Para familias')
+ label('#hands h2','¿Cabe el barco?')
+ label('#hands p',library.find(x=>x.slug==='london-bridge')?.lesson?.hands?.[1]||'Construye un puente con dos bloques y un trozo de cartón.')
+ label('footer','Skye Toons Studio · Gratis para familias y docentes')
+ label('#handsOnly span','Inspiración Montessori')
+ label('#sort option','Más recientes')
+ get('languageNote').hidden=false
+ for(const [id,txt] of Object.entries({finder:'Buscar actividades',suggestions:'Sugerencias',topics:'Tema',games:'Actividades',pages:'Páginas',sort:'Ordenar'}))get(id).setAttribute('aria-label',txt)
+}
+get('lang').textContent=tr('Español','English')
+get('lang').lang=tr('es','en')
+get('lang').onclick=()=>{
+ const p=params()
+ if(spanish)p.delete('lang');else p.set('lang','es')
+ history.replaceState(null,'','#'+p);location.reload()
+}
+const unique=key=>[...new Set(library.flatMap(x=>x.lesson?.[key]||[]))].sort()
+const facets={age:['Age','Edad',[3,4,5,6]],level:['Difficulty','Dificultad',['Starter','Practice','Challenge']],season:['Seasonal picks','Por estación',['Spring','Summer','Fall','Winter']],skill:['Learning goal','Objetivo',unique('skill')]}
+const fields=Object.keys(facets)
+for(const [key,[en,es,items]] of Object.entries(facets)){
+ const el=document.createElement('label'),sel=document.createElement('select')
+ el.textContent=tr(en,es);sel.id=key
+ sel.add(new Option(tr('Any','Cualquiera'),''))
+ for(const v of items)sel.add(new Option(local(v),v))
+ el.append(sel);get('facets').append(el)
+ sel.onchange=()=>{page=1;draw()}
+}
+const practical=get('practical')
+practical.onchange=()=>{page=1;draw()}
+get('reset').textContent=tr('Clear filters','Quitar filtros')
+get('reset').onclick=()=>{clearFacets();page=1;draw()}
+get('note').textContent=tr('Ages and levels are suggestions. Seasonal picks are ideas for that time of year.','Las edades y los niveles son orientativos. Las estaciones sugieren cuándo probar cada actividad.')
+function clearFacets(){for(const name of fields)get(name).value='';practical.checked=false}
+function passes(x){
+ const l=x.lesson,age=+get('age').value
+ return (!age||(l&&l.ages[0]<=age&&age<=l.ages[1]))&&(!practical.checked||l?.hands)
+ &&(!get('season').value||l?.seasons.includes(get('season').value))
+ &&['level','skill'].every(k=>!get(k).value||l?.[k]===get(k).value)
+}
+function filterLabel(){
+ const chosen=fields.map(k=>k==='age'&&get(k).value?tr('Age ','Edad ')+get(k).value:local(get(k).value)).filter(Boolean)
+ if(practical.checked)chosen.push('Montessori')
+ get('filterLabel').textContent=chosen.length?tr('Filters','Filtros')+' · '+chosen.join(' · '):tr('Age, difficulty, season & learning goal','Edad, dificultad, estación y objetivo')
+}
+function decorate(card,x){
+ const l=x.lesson
+ const el=s=>card.querySelector(s)
+ if(spanish){
+  el('h3').lang='en'
+  el('p').textContent=l?.es||x.summary
+  for(const [selector,title] of [['.watch','▶ Ver en YouTube'],['.play','Jugar y colorear →'],['.more','Imprimibles'],['.pic','Abrir']]){
+   const a=el(selector);if(!a)continue
+   if(selector!=='.pic')a.textContent=title
+   a.setAttribute('aria-label',title+' '+x.title)
+  }
+ }
+ if(!l)return
+ el('small').textContent=local(x.category)+' · '+tr('Ages ','De ')+l.ages.join('–')+tr('',' años')+' · '+local(l.level)
+ const goal=document.createElement('p'),b=document.createElement('b')
+ goal.className='goal';b.textContent=tr('Learning goal','Objetivo')
+ goal.append(b,document.createElement('br'),l.goal[+spanish])
+ el('p').after(goal)
+ if(l.hands){
+  const d=document.createElement('details'),s=document.createElement('summary')
+  d.className='lesson';s.textContent=tr('Montessori-inspired activity','Actividad de inspiración Montessori')
+  d.append(s,l.hands[+spanish]);goal.after(d)
  }
 }
-discover().catch(()=>{})
-</script></body></html>
+
+const choices=get('suggestions'),sort=get('sort')
+let search=makeSearch(catalog,clean)
+let selected=-1,actions=[]
+function closeList(){
+ choices.hidden=true;input.setAttribute('aria-expanded','false')
+ input.removeAttribute('aria-activedescendant');selected=-1;actions=[]
+ choices.replaceChildren()
+}
+function suggest(rows,query){
+ closeList()
+ if(!query||document.activeElement!==input)return
+ function option(label,kind,x,action){
+  const el=document.createElement('li')
+  el.id='suggest-'+actions.length;el.setAttribute('role','option');el.setAttribute('aria-selected','false')
+  const art=document.createElement('span');art.className='mini'
+  if(x){
+   const img=new Image();img.alt='';img.src=x.assets+'Pin.png'
+   if(x.slug==='mix-it-up')img.style.transform='translateY(-13.5%)'
+   art.append(img)
+  }else art.textContent=kind==='Topic'?'★':'♥'
+  const text=document.createElement('strong');text.textContent=label
+  const type=document.createElement('span');type.textContent=local(kind)
+  el.append(art,text,type)
+  el.onmousedown=e=>e.preventDefault()
+  el.onclick=action
+  actions.push(action);choices.append(el)
+ }
+ for(const cat of categories.slice(1)){
+  if(search.strength(query,clean(local(cat)))>=70&&rows.some(x=>x.category===cat)){
+   option(local(cat),'Topic',null,()=>{input.value='';topic=cat;page=1;closeList();draw('',true)})
+   break
+  }
+ }
+ const person=[...new Set(rows.flatMap(x=>x.cast))].find(n=>[n,...(catalog.characters[n]||[])].some(s=>search.strength(query,clean(s))))
+ if(person)option(person,'Character',null,()=>{input.value=person;page=1;closeList();draw('',true)})
+ for(const x of rows.slice(0,5-actions.length)){
+  option(x.title,x.category,x,()=>{
+   input.value=x.title;page=1;closeList();draw(x.slug)
+  })
+ }
+ choices.hidden=!actions.length;input.setAttribute('aria-expanded',String(!choices.hidden))
+}
+input.onkeydown=e=>{
+ if(e.key==='Escape'&&!choices.hidden){e.preventDefault();closeList();return}
+ if(e.key==='Enter'&&!e.isComposing){
+  e.preventDefault()
+  if(selected>=0)actions[selected]()
+  else {closeList();input.blur();get('summary').scrollIntoView({block:'start'})}
+  return
+ }
+ if(!['ArrowDown','ArrowUp'].includes(e.key))return
+ if(choices.hidden)draw()
+ if(!actions.length)return
+ e.preventDefault()
+ selected=selected<0?(e.key==='ArrowDown'?0:actions.length-1):(selected+(e.key==='ArrowDown'?1:-1)+actions.length)%actions.length
+ ;[...choices.children].forEach((el,i)=>el.setAttribute('aria-selected',String(i===selected)))
+ const active=choices.children[selected]
+ input.setAttribute('aria-activedescendant',active.id)
+ active.scrollIntoView({block:'nearest'})
+}
+input.onfocus=()=>{if(input.value)draw()}
+input.onclick=()=>{if(choices.hidden&&input.value)draw()}
+document.addEventListener('pointerdown',e=>{if(!get('combo').contains(e.target))closeList()})
+document.addEventListener('focusin',e=>{if(!get('combo').contains(e.target))closeList()})
+sort.onchange=()=>{page=1;draw()}
+
+let topic,page
+function button(parent,text,fn){
+ const b=document.createElement('button');b.textContent=text;b.onclick=fn;parent.append(b);return b
+}
+for(const name of categories)button(get('topics'),local(name),()=>{topic=name;page=1;draw()})
+function params(){
+ const p=new URLSearchParams()
+ if(spanish)p.set('lang','es')
+ for(const key of fields)if(get(key).value)p.set(key,get(key).value)
+ if(practical.checked)p.set('hands','1')
+ if(input.value.trim())p.set('q',input.value.trim())
+ if(topic!=='All')p.set('topic',topic)
+ if(sort.value==='az')p.set('sort','az')
+ if(page>1)p.set('page',page)
+ return p
+}
+function draw(focus='',scroll=false){
+ filterLabel()
+ const query=clean(input.value)
+ const rows=library.filter(x=>passes(x)&&(topic==='All'||x.category===topic))
+ .map(x=>({x,score:search.rank(x,query)})).filter(r=>r.score)
+ .sort((a,b)=>b.score-a.score||(sort.value==='az'?a.x.title.localeCompare(b.x.title):b.x.order-a.x.order)).map(r=>r.x)
+ if(focus){const pos=rows.findIndex(x=>x.slug===focus);if(pos>=0)page=Math.floor(pos/limit)+1}
+ if(!focus&&!scroll)suggest(rows,query)
+ else closeList()
+ const total=Math.max(1,Math.ceil(rows.length/limit))
+ page=Math.min(total,Math.max(1,parseInt(page,10)||1))
+ for(const b of get('topics').children)b.setAttribute('aria-pressed',b.textContent===local(topic))
+ const start=(page-1)*limit
+ get('summary').textContent=rows.length?(rows.length>limit?(start+1)+'–'+Math.min(start+limit,rows.length)+tr(' of ',' de '):'')+rows.length+(rows.length===1?tr(' activity',' actividad'):tr(' activities',' actividades'))+tr(' · Free US Letter and A4 PDFs',' · PDF gratis en carta y A4'):tr('No matches. Try another word or topic. ','Sin resultados. Prueba otra búsqueda. ')
+ if(!rows.length)button(get('summary'),tr('Show everything','Ver todo'),()=>{clearFacets();topic='All';input.value='';page=1;draw();input.focus()})
+ grid.replaceChildren()
+ for(const x of rows.slice(start,start+limit)){
+ const card=show(x.slug,x.title,x.topic,x.summary,x,x.song)
+ decorate(card,x)
+ card.id=x.slug;card.tabIndex=-1
+ const back=params();back.set('item',x.slug)
+ for(const a of card.querySelectorAll('.pic,.play,.more')){
+ a.href=x.slug+'/'+(a.className==='more'?'index.html':'Color.html')+'#from='+encodeURIComponent(back.toString())
+ a.onclick=()=>history.replaceState(null,'','#'+back)
+ }
+ const pdf=document.createElement('div');pdf.className='formats'
+ x.pdf.forEach((file,i)=>{const a=document.createElement('a');a.textContent=i?'A4 PDF':tr('US Letter PDF','PDF carta');a.href=x.assets+file;a.setAttribute('aria-label',x.title+' '+a.textContent);pdf.append(a)})
+ card.querySelector('.info').append(pdf);grid.append(card)
+ }
+ const nav=get('pages');nav.replaceChildren()
+ if(total>1){
+ button(nav,tr('← Prev','← Anterior'),()=>{page--;draw('',true)}).disabled=page===1
+ nav.append(tr('Page ','Página ')+page+tr(' of ',' de ')+total)
+ button(nav,tr('Next →','Siguiente →'),()=>{page++;draw('',true)}).disabled=page===total
+ }
+ const target=[...grid.children].find(a=>a.id===focus)
+ const state=params();if(target)state.set('item',focus)
+ history.replaceState(null,'',state.toString()?'#'+state:'#')
+ if(target){target.focus({preventScroll:true});target.scrollIntoView({block:'center'})}
+ else if(scroll)get('finder').scrollIntoView()
+}
+function restore(){
+ if(location.hash==='#hands'&&grid.childElementCount)return
+ const p=new URLSearchParams(location.hash.slice(1))
+ for(const k of fields)get(k).value=p.get(k)||''
+ practical.checked=p.get('hands')==='1'
+ if(practical.checked||fields.some(k=>get(k).value))get('filters').open=true
+ if((p.get('lang')==='es')!==spanish&&location.hash!=='#hands'){location.reload();return}
+ topic=categories.includes(p.get('topic'))?p.get('topic'):'All'
+ sort.value=p.get('sort')==='az'?'az':'new'
+ input.value=p.get('q')||'';page=p.get('page')
+ const off=location.hash==='#hands'
+ draw(p.get('item'),!off&&!!location.hash)
+ if(off){history.replaceState(null,'','#hands');get('hands').scrollIntoView()}
+}
+input.oninput=()=>{page=1;draw()}
+window.addEventListener('hashchange',restore)
+restore()
+discoverNew(catalog).then(items=>{
+ if(!items.length)return
+ library.push(...items)
+ search=makeSearch(catalog,clean)
+ for(const x of items){
+  const name=x.category
+  if(!categories.includes(name)){
+   categories.push(name)
+   button(get('topics'),local(name),()=>{topic=name;page=1;draw()})
+  }
+  const k=x.lesson?.skill
+  if(k&&![...get('skill').options].some(o=>o.value===k))get('skill').add(new Option(local(k),k))
+ }
+ draw()
+}).catch(()=>{})
+
+}start()</script></body></html>
