@@ -15,15 +15,31 @@ article{overflow:hidden;border:2px solid #172957;border-radius:25px;box-shadow:0
 aside{margin:40px 0 12px;padding:26px 4%;background:#ffedac;border-radius:26px;border:2px solid;display:grid;grid-template-columns:1fr 200px;align-items:center;gap:16px}aside h2{margin:8px 0}footer{padding:22px 0 40px;font-size:15px}
 @media(max-width:970px){.hero svg{width:36%;height:auto}.hero p{max-width:62%}}
 @media(max-width:680px){header b{font-size:18px}header a:last-child{font-size:13px}.hero{padding:22px 19px 112px}.hero svg{width:220px}.hero p{max-width:none;font-size:16px}.row{margin-top:24px}aside{display:block;padding:22px}aside svg{display:none}h2{font-size:27px}h1{font-size:39px}}
-.info .watch{display:block;background:#b01536;color:white;text-align:center;font-weight:bold;border-radius:15px;padding:12px 0;text-decoration:none;margin:auto 0 9px}.watch:hover{background:#85082a}.watch+.links{margin-top:0}</style></head><body>
+.info .watch{display:block;background:#b01536;color:white;text-align:center;font-weight:bold;border-radius:15px;padding:12px 0;text-decoration:none;margin:auto 0 9px}.watch:hover{background:#85082a}.watch+.links{margin-top:0}</style><link rel="preload" href="star.webp" as="image"><style>
+main section.hero{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:#062242 url(star.webp) center/cover no-repeat;color:white;border:0;padding:2% 0 2% 5%;aspect-ratio:3;box-shadow:0 6px 20px #00214422}
+main section.hero small{color:#8ffbf4;font-size:clamp(11px,1.2vw,15px)}
+html[lang] main section.hero h1{font:900 clamp(42px,6.3vw,80px)/.97 'Segoe UI',system-ui;max-width:39%;letter-spacing:-.05em;margin:10px 0 16px;text-shadow:0 4px 0 #0004;text-wrap:balance}
+main section.hero h1:first-line{color:#ffdc59}
+html[lang=es] main section.hero h1{font-size:clamp(31px,4.7vw,61px)}
+main section.hero p{display:block;color:#f4fcff;font-size:clamp(14px,1.5vw,19px);max-width:40%;line-height:1.4}
+#hands{padding:0;overflow:hidden;border:0;grid-template-columns:1.55fr 1fr;background:linear-gradient(100deg,#fff1bc,#fff8de);box-shadow:0 4px 18px #48250012}
+#hands div{padding:28px 0 28px 7%}#hands small{color:#90500e}
+#hands img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:800px){
+main section.hero{aspect-ratio:2.6;background-position:58% center}
+main section.hero p{display:none}
+#hands{grid-template-columns:1fr;gap:0}#hands div{padding:22px}#hands img{height:auto;max-height:300px}
+}
+@media(max-width:560px){
+main section.hero{aspect-ratio:1.78;background-position:56% center;border-radius:22px;padding-left:4%;background-image:linear-gradient(90deg,#031932d9 0%,#02183299 35%,transparent 55%),url(star.webp)}
+html[lang] main section.hero h1{font-size:8vw;margin:7px 0}
+html[lang=es] main section.hero h1{font-size:6.3vw}
+main section.hero small{font-size:10px;max-width:34%;text-wrap:balance}
+}
+</style></head><body>
 <header><a href="index.html"><b>✦ Skye <i>Toons</i> Studio</b></a><button id="lang"></button><a href="#hands">Try it off screen ↓</a></header>
 <main><section class="hero"><small>Free activities · Ages 3–6</small><h1>Learning Center</h1><p>Choose a game, color a picture or print a page to take along.</p>
-<svg viewBox="0 0 400 210" aria-hidden="true">
-<path fill="#ffffff" d="M28 167a28 28 0 0 1 30-30 45 45 0 0 1 89-1 33 33 0 0 1 28 31Z"/>
-<g transform="translate(310 83)" stroke="#ffad23" stroke-width="9" stroke-linecap="round"><path d="M0-67v-10M0 67v10M67 0h10M-67 0h-10M47 47l7 7M-47-47l-7-7M47-47l7-7M-47 47l-7 7"/><circle r="53" fill="#ffda46" stroke="none"/><path d="M-19-6v5M19-6v5M-11 12q11 13 22 0" stroke="#172957" stroke-width="6" fill="none"/></g>
-<path d="M150 115C190 181 44 170 84 219" stroke="#172957" stroke-width="3" fill="none"/>
-<g transform="translate(151 74) rotate(-16)" stroke="#172957" stroke-width="2.5" stroke-linejoin="round"><path fill="#ff627a" d="M0-51L48-9 0 60-48-9Z"/><path fill="#ffce33" d="M0-51V-9H-48Z"/><path fill="#8963e4" d="M0-9H48L0 60Z"/></g>
-<path fill="#43c9af" d="M140 210Q280 114 400 171V210Z"/><path fill="#199a94" d="M240 210Q320 158 400 193V210Z"/></svg></section>
+</section>
 <a id="sound-garden" href="SoundGarden.html" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin:14px 0;color:#fff;background:#184069;text-decoration:none;border-radius:18px"><span><strong style="color:#ffdf61">★ Sound Garden</strong><br><span class="sg-en">Hear letter sounds and blend words in English</span><span class="sg-es">Escucha los sonidos y une las letras en inglés</span></span><b style="color:#adfff1"><span class="sg-en">Play</span><span class="sg-es">Jugar</span> →</b></a><style>html[lang=en] .sg-es,html[lang=es] .sg-en{display:none}</style>
 <style>
 #finder{margin:26px 0 0;scroll-margin-top:12px}
@@ -98,7 +114,7 @@ header{padding:12px 0}.hero{padding:16px}.hero p{display:none}.hero svg{width:10
 @media(max-width:540px){#suggestions li{font-size:15px;gap:7px;padding:7px 4px}#suggestions li span:last-child{font-size:12px}.mini{width:53px;height:32px}#summary{font-size:13px}}
 </style>
 <aside id="hands"><div><small>Montessori-inspired · For grown-ups</small><h2>Will the boat fit?</h2><p>Set out two blocks, a strip of sturdy cardboard and a toy boat. Invite your child to build a bridge and slide the boat under it. If it catches, give them time to move the blocks and try again. Let them put the materials away when they finish.</p></div>
-<svg viewBox="0 0 200 135" aria-hidden="true" stroke="#172957" stroke-width="4" stroke-linejoin="round"><path fill="#ff8268" d="M18 44h32v73H18zM150 44h32v73h-32z"/><rect x="7" y="26" width="186" height="18" rx="6" fill="#fff"/><path fill="#36cdc4" d="M63 97h74l-15 20H78Z"/><path fill="#fff" d="M100 55v41H73Z"/><path fill="#a682ff" d="M100 55v41h28Z"/><path d="M8 117h184"/></svg></aside></main>
+<img alt="" loading="lazy" src="bridge.webp"></aside></main>
 <footer>Skye Toons Studio · Free for families and classrooms</footer>
 <script>
 function show(slug,title,topic,summary,record,song=''){
