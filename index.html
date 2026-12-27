@@ -310,6 +310,9 @@ function closeList(){
  input.removeAttribute('aria-activedescendant');selected=-1;actions=[]
  choices.replaceChildren()
 }
+function gardenMatch(q){
+ return topic==='All'&&!fields.some(k=>get(k).value)&&!practical.checked&&q.length>=3&&['sound garden','soundgarden','phonics','letter sounds','phonemes','blending','short vowels','long vowels','vowels','consonants','fonetica','sonidos','vocales'].some(s=>s.startsWith(q)||q===s+' game')
+}
 function suggest(rows,query){
  closeList()
  if(!query||document.activeElement!==input)return
@@ -329,6 +332,7 @@ function suggest(rows,query){
   el.onclick=action
   actions.push(action);choices.append(el)
  }
+ if(gardenMatch(query))option('Sound Garden',tr('Play','Jugar'),null,()=>{location.href=get('sound-garden').href})
  for(const cat of categories.slice(1)){
   if(search.strength(query,clean(local(cat)))>=70&&rows.some(x=>x.category===cat)){
    option(local(cat),'Topic',null,()=>{input.value='';topic=cat;page=1;closeList();draw('',true)})
@@ -398,7 +402,15 @@ function draw(focus='',scroll=false){
  for(const b of get('topics').children)b.setAttribute('aria-pressed',b.textContent===local(topic))
  const start=(page-1)*limit
  get('summary').textContent=rows.length?(rows.length>limit?(start+1)+'–'+Math.min(start+limit,rows.length)+tr(' of ',' de '):'')+rows.length+(rows.length===1?tr(' activity',' actividad'):tr(' activities',' actividades'))+tr(' · Free US Letter and A4 PDFs',' · PDF gratis en carta y A4'):tr('No matches. Try another word or topic. ','Sin resultados. Prueba otra búsqueda. ')
- if(!rows.length)button(get('summary'),tr('Show everything','Ver todo'),()=>{clearFacets();topic='All';input.value='';page=1;draw();input.focus()})
+ get('garden-result')?.remove()
+ const gardenHit=gardenMatch(query)
+ if(gardenHit){
+  const link=get('sound-garden').cloneNode(true)
+  link.id='garden-result'
+  grid.before(link)
+  if(!rows.length)get('summary').textContent=tr('Sound Garden · Free listening game','Sound Garden · Juego de escucha gratis')
+ }
+ if(!rows.length&&!gardenHit)button(get('summary'),tr('Show everything','Ver todo'),()=>{clearFacets();topic='All';input.value='';page=1;draw();input.focus()})
  grid.replaceChildren()
  for(const x of rows.slice(start,start+limit)){
  const card=show(x.slug,x.title,x.topic,x.summary,x,x.song)

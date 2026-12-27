@@ -133,6 +133,7 @@ main header h1:first-line{color:#ffdc59}main header small{color:#90f8ec;font-siz
 <header>
 <div><small>SKYE TOONS STUDIO</small><h1>Sound Garden</h1></div>
 </header>
+<a id="lessonSong" target="_blank" rel="noopener noreferrer" style="display:flex;justify-content:center;align-items:center;text-align:center;gap:9px;flex-wrap:wrap;padding:11px 8px;background:#172f58;color:white;border-radius:16px;margin:0 0 15px;font-weight:750;text-decoration:none;line-height:1.2"><span style="color:#ffdf64">&#9654; Watch on YouTube</span><span id="lessonSongName"></span></a>
 <nav aria-label="Pick an activity" id="tabs"></nav>
 <section aria-labelledby="title">
 <div id="stage">
@@ -321,6 +322,10 @@ function cards(ids,game){
  }
 }
 function open(name){
+ const [songTitle,songUrl]={"sound": ["I Spy ABC", "https://youtu.be/eOFuQdVwf9c"], "blend": ["BINGO", "https://youtu.be/Tpgd6dlGyY4"], "letter": ["I Spy ABC", "https://youtu.be/eOFuQdVwf9c"], "word": ["BINGO", "https://youtu.be/Tpgd6dlGyY4"], "number": ["Count the Stars", "https://youtu.be/S7yxty2J2zo"], "color": ["Mix It Up!", "https://youtu.be/EVfk9sM2kiw"], "shape": ["What’s Missing?", "https://youtu.be/JzV1Esq9Stk"], "praise": ["Ant March", "https://youtu.be/fqqY_H_uXT0"]}[name]
+ document.getElementById('lessonSongName').textContent=songTitle
+ document.getElementById('lessonSong').href=songUrl
+
  leave()
  stop();topic=name;target=null;complete=false;spelling=false;spell.hidden=true
  all=Object.keys(clips).filter(id=>id.startsWith(topic+'.')).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}))
