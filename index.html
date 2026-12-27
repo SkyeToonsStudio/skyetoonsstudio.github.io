@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skye Toons Learning Center | Free games and printables</title>
-<meta name="description" content="Explore counting, shapes and colors with Skye Toons Studio. Free games, coloring pages and hands-on activities for ages 3–6.">
+<meta name="description" content="Explore counting, shapes and colors with Skye Toons Studio. Free games, coloring pages and hands-on activities for ages 3–9.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fffaf0;color:#172957;font:17px/1.5 'Trebuchet MS',system-ui,sans-serif}a{color:inherit}header,main,footer{width:min(1120px,92%);margin:auto}header,.row,.links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header{padding:18px 0;font-weight:900}header a{text-decoration:none}header b{font-size:23px;letter-spacing:-1px}header b i{color:#673ac4}header a:last-child{font-size:15px;text-decoration:underline;text-underline-offset:5px}
@@ -38,7 +38,7 @@ main section.hero small{font-size:10px;max-width:34%;text-wrap:balance}
 }
 </style></head><body>
 <header><a href="index.html"><b>✦ Skye <i>Toons</i> Studio</b></a><button id="lang"></button><a href="#hands">Try it off screen ↓</a></header>
-<main><section class="hero"><small>Free activities · Ages 3–6</small><h1>Learning Center</h1><p>Choose a game, color a picture or print a page to take along.</p>
+<main><section class="hero"><small>Free activities · Ages 3–9</small><h1>Learning Center</h1><p>Choose a game, color a picture or print a page to take along.</p>
 </section>
 <a id="sound-garden" href="SoundGarden.html" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;margin:14px 0;color:#fff;background:#184069;text-decoration:none;border-radius:18px"><span><strong style="color:#ffdf61">★ Sound Garden</strong><br><span class="sg-en">Hear letter sounds and blend words in English</span><span class="sg-es">Escucha los sonidos y une las letras en inglés</span></span><b style="color:#adfff1"><span class="sg-en">Play</span><span class="sg-es">Jugar</span> →</b></a><style>html[lang=en] .sg-es,html[lang=es] .sg-en{display:none}</style>
 <style>
@@ -127,7 +127,7 @@ function show(slug,title,topic,summary,record,song=''){
  for(const a of card.querySelectorAll('a')){a.href=slug+'/'+(a.className!='more'?'Color.html':'');a.setAttribute('aria-label',(a.textContent||'Open')+' '+title)}
  if(/^https:\/\/youtu\.be\/[\w-]{11}$/.test(song)){
   const w=document.createElement('a');w.className='watch';w.href=song;w.target='_blank';w.rel='noopener';w.textContent='▶ Watch on YouTube';w.setAttribute('aria-label','Watch '+title+' on YouTube');card.querySelector('.links').before(w)
- }
+}
 
 return card}
 async function discoverNew(catalog){
@@ -221,14 +221,14 @@ const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').r
 const categories=["All",...new Set(library.map(x=>x.category).sort())]
 const spanish=new URLSearchParams(location.hash.slice(1)).get('lang')==='es'
 const tr=(en,es)=>spanish?es:en
-const terms={All:'Todo',Letters:'Letras',Counting:'Conteo',Vehicles:'Vehículos',Colors:'Colores',Shapes:'Figuras',Spring:'Primavera',Summer:'Verano',Fall:'Otoño',Winter:'Invierno',Starter:'Inicial',Practice:'Práctica',Challenge:'Reto',Prediction:'Predicción','Spatial reasoning':'Razonamiento espacial','Letter order':'Orden de letras','Counting down':'Cuenta regresiva','Visual memory':'Memoria visual','Initial letters':'Letras iniciales','One-to-one counting':'Contar uno a uno',Vocabulary:'Vocabulario',Topic:'Tema',Character:'Personaje'}
+const terms={All:'Todo',Letters:'Letras',Counting:'Conteo',Addition:'Suma',Multiplication:'Multiplicación',Vehicles:'Vehículos',Colors:'Colores',Shapes:'Figuras',Spring:'Primavera',Summer:'Verano',Fall:'Otoño',Winter:'Invierno',Starter:'Inicial',Practice:'Práctica',Challenge:'Reto',Prediction:'Predicción','Spatial reasoning':'Razonamiento espacial','Letter order':'Orden de letras','Counting down':'Cuenta regresiva','Visual memory':'Memoria visual','Initial letters':'Letras iniciales','One-to-one counting':'Contar uno a uno',Vocabulary:'Vocabulario',Topic:'Tema',Character:'Personaje'}
 const local=k=>spanish?terms[k]||k:k
 const label=(selector,text)=>document.querySelector(selector).textContent=text
 if(spanish){
  document.documentElement.lang='es'
  document.title='Centro de aprendizaje | Skye Toons'
  label('header a:last-child','En casa ↓')
- label('.hero small','Actividades gratis · De 3 a 6 años')
+ label('.hero small','Actividades gratis · De 3 a 9 años')
  label('h1','Centro de aprendizaje')
  label('.hero p','Busca un juego, colorea o imprime una actividad.')
  label('#finder label','¿Qué quieres aprender?')
@@ -250,7 +250,7 @@ get('lang').onclick=()=>{
  history.replaceState(null,'','#'+p);location.reload()
 }
 const unique=key=>[...new Set(library.flatMap(x=>x.lesson?.[key]||[]))].sort()
-const facets={age:['Age','Edad',[3,4,5,6]],level:['Difficulty','Dificultad',['Starter','Practice','Challenge']],season:['Seasonal picks','Por estación',['Spring','Summer','Fall','Winter']],skill:['Learning goal','Objetivo',unique('skill')]}
+const facets={age:['Age','Edad',[3,4,5,6,7,8,9]],level:['Difficulty','Dificultad',['Starter','Practice','Challenge']],season:['Seasonal picks','Por estación',['Spring','Summer','Fall','Winter']],skill:['Learning goal','Objetivo',unique('skill')]}
 const fields=Object.keys(facets)
 for(const [key,[en,es,items]] of Object.entries(facets)){
  const el=document.createElement('label'),sel=document.createElement('select')
