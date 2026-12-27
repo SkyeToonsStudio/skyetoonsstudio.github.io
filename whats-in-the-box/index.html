@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What’s in the Box? • Skye Toons Studio</title><style>
+*{box-sizing:border-box}body{max-width:980px;margin:auto;padding:14px;background:#fff9ec;color:#162655;text-align:center;font:18px/1.45 system-ui}h1,h2,p{margin:12px auto}h1{line-height:1.1;font-size:clamp(34px,6vw,58px)}button,.link{font:800 18px system-ui;border:none;border-radius:18px;background:#146068;color:white;box-shadow:0 4px #102558;cursor:pointer;padding:13px 18px;margin:6px;display:inline-block;text-decoration:none;touch-action:manipulation}button:active{transform:translateY(3px)}section{background:linear-gradient(145deg,#152450,#412881);color:white;border-radius:30px;padding:18px 6px}#lamps{display:flex;justify-content:center;gap:1.5%;margin:20px auto;align-items:center;max-width:710px}.bulb{width:14%;aspect-ratio:1;border-radius:100%;border:2px solid white;background:radial-gradient(circle at 31% 20%,white 2%,var(--c) 35%,var(--d) 92%);box-shadow:0 0 15px var(--c),0 7px 0 #b6792c}.gold{--c:#ffdc40;--d:#ed6714}.blue{--c:#4bdfff;--d:#0040cd}#eq{font-size:clamp(28px,5vw,48px);font-weight:900}#swap,.link,#next{background:#ffdc50;color:#1a2451}#choices button{background:white;color:#1a2451;min-width:60px;font-size:24px}#message{font-weight:750;color:#92fff4}#paint{width:100%;max-width:680px;display:block;margin:auto;touch-action:manipulation}#palette{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;max-width:690px;margin:20px auto}#palette button{margin:0;padding:0;aspect-ratio:1;border-radius:50%;border:2px solid #192959;box-shadow:none}#palette [aria-pressed=true]{outline:3px solid #111;outline-offset:2px}main{display:grid;grid-template-columns:42% 1fr;gap:22px;align-items:center}img{width:100%;border-radius:24px}aside{margin:25px auto;padding:22px;border-radius:22px;background:#fff0b6;text-align:left}a{color:#183b87}button[hidden]{display:none}@media(max-width:640px){main{display:flex;flex-direction:column-reverse}.poster{max-width:310px}#palette{grid-template-columns:repeat(8,1fr)}body{font-size:16px;padding:10px}}
+
+body{max-width:940px;background:#fffcf4;color:#142951;padding:15px}
+h1{font-size:clamp(31px,5vw,54px);letter-spacing:-.045em}h2{font-size:clamp(23px,4vw,30px)}
+nav{display:flex;align-items:center;justify-content:center;gap:18px;font-size:15px;font-weight:700}
+nav a{padding:5px}nav a:hover{color:#137f80}button:focus-visible,[tabindex="0"]:focus-visible{outline:4px solid #e39d1a;outline-offset:3px}
+section{position:relative;overflow:hidden;padding:14px 8px 19px;box-shadow:inset 0 0 0 3px #ffffff2a,0 4px 0 #121d47;background:radial-gradient(ellipse at 50% 52%,#6958a3,#282362 55%,#101b41)}
+.ants section{background:radial-gradient(ellipse at 50% 52%,#167577,#124055 60%,#102849)}
+#round{font-size:14px;letter-spacing:2px;color:#91fff0}
+#question{line-height:1.1;margin:7px auto 12px;outline:none}
+#message{font-size:clamp(15px,2.9vw,19px);margin:8px auto;color:white}
+#scene{max-width:710px;margin:auto;position:relative;padding:0 2px}
+.train{margin:19px auto 27px;background:linear-gradient(#007285,#024369);border-radius:15px;border-bottom:solid 7px #edb45e;position:relative;padding:9px 2%}
+.train:before{content:'';display:block;margin:-9px -3% 8px;background:linear-gradient(#ff806b,#bf113d 52%,#820537);border-bottom:solid 4px #ffd172;height:clamp(16px,3vw,28px);border-radius:18px 18px 5px 5px}
+.axles{position:absolute;bottom:-22px;left:0;right:0;height:16px;border-bottom:4px solid #8b6f96;background:radial-gradient(circle at 10% 0,#ffc169 3px,#413351 4px 11px,transparent 12px),radial-gradient(circle at 18% 0,#ffc169 3px,#413351 4px 11px,transparent 12px),radial-gradient(circle at 82% 0,#ffc169 3px,#413351 4px 11px,transparent 12px),radial-gradient(circle at 90% 0,#ffc169 3px,#413351 4px 11px,transparent 12px)}
+#windows{display:grid;grid-template-columns:repeat(7,1fr);gap:1.1%}
+#windows button{margin:0;padding:0;aspect-ratio:.94;min-width:0;border-radius:20%;border:3px solid #ffc36d;background:linear-gradient(#091342,#334674);box-shadow:inset 0 4px 3px #0004,0 2px 0 #1115;position:relative;display:grid;place-items:center}
+#windows button:disabled{cursor:default;opacity:1}
+#windows button.lit:after{content:'';display:block;width:60%;height:70%;border-radius:25%;background:radial-gradient(#fff,#fff6a3,#ff981b);box-shadow:0 0 11px 1px #ffd342,inset 0 0 0 2px #ffb41a}
+#windows button.mark:after{content:'✓';color:#79fff1;font-size:clamp(17px,4vw,33px)}
+#windows button.new:after{animation:arrive .48s backwards;background:radial-gradient(white,#9df8ff,#00caee);box-shadow:0 0 12px #66ffff}
+@keyframes arrive{0%{transform:translateY(35px) scale(0)}70%{transform:scale(1.12)}}
+#choices button{color:#132853;box-shadow:0 4px 0 #9dbbdd;min-width:66px;font-size:26px;padding:9px 15px}
+#choices button:hover{background:#ffe78c}#choices button:disabled{opacity:.4}
+.box{font-size:.85em;padding:0 .45em;border-radius:9px;background:linear-gradient(#fe5544,#b81546);border-top:5px solid #ff866c;border-bottom:2px solid #7c1137;display:inline-block;color:#fff}
+.river{display:flex;gap:5%;border-radius:14px;justify-content:center;background:repeating-radial-gradient(ellipse at 45% 50%,#1aacc7 0 9%,#47c7cf 10% 11%,#1aacc7 12% 20%);padding:0 3%;max-width:550px;margin:11px auto}
+.span{flex:var(--n);display:grid;grid-template-columns:repeat(var(--n),1fr);background:repeating-linear-gradient(to bottom,#ffe9aa 0 28%,#af6a39 29% 31%,#ffa86a 32% 33.333%);padding:2px;box-shadow:0 0 0 3px #7d432c}
+.span.focus{box-shadow:0 0 0 4px #ffe960,0 0 18px 3px #ffffad}
+.span span{line-height:0}
+.span svg{width:100%;height:auto;display:block}
+#divider{width:75%;max-width:400px;height:30px;accent-color:#ffd64a}
+#replay,#mute{background:#e1f7f5;color:#0d4254;padding:10px 14px;font-size:16px}
+#paint{height:auto}#palette{max-width:640px;gap:7px}
+#paint [data-ink]:hover{stroke:#ee843b}
+aside{margin:24px auto}aside b{font-size:20px}
+#palette button{width:100%}#palette button:focus-visible{box-shadow:inset 0 0 0 5px #fff}
+@media(max-width:500px){body{padding:9px}nav{font-size:13px;gap:7px}#palette{grid-template-columns:repeat(6,1fr)}#paint+button,#save,#clearAll{font-size:15px;padding:12px 10px;margin:4px}#windows button{border-width:2px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+
+#lesson button{color:#102551;background:#98f8e2;font-size:clamp(14px,3vw,19px);padding:10px;margin:4px}#lesson button:hover{background:#ffdd66}
+</style><body class="boxgame"><style id="studio-nav">#studio-path{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 auto 18px;max-width:940px;padding:8px 4px;color:#33425d;font:700 15px/1.35 system-ui;text-align:left}#studio-path a{display:inline-flex;align-items:center;gap:6px;margin:0;min-height:44px;padding:9px 12px;border-radius:15px;background:#162b54;color:white;text-decoration:none}#studio-path a:hover{background:#6436b2}#studio-path a:focus-visible{outline:4px solid #eb7c16}#studio-path .watch{background:#b01536;margin-left:auto;color:white}#studio-path .watch:hover{background:#85082a}main a.poster{display:block;position:relative;line-height:0;padding:0;background:none;margin:0 auto;min-width:0;width:100%;max-width:380px}main .poster img{display:block;width:100%;margin:0}main .poster span{position:absolute;inset:89% 0 0;display:grid;place-items:center;background:#182249;color:#83ffff;font:800 17px system-ui;border-radius:0 0 18px 18px}@media(max-width:600px){#studio-path .watch{width:100%;justify-content:center;box-sizing:border-box}}@media print{#studio-path{display:none}}</style><nav id="studio-path" aria-label="Breadcrumb" data-skyetoon="What’s in the Box?" data-song="https://youtu.be/5RENtoZYbbA" data-topic="The missing addend" data-summary="The moon train has seven windows. Some already glow. Can you find the lights hidden in Star’s red box?"><a href="https://skyetoonsstudio.github.io/"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path fill="white" d="M0 9L10 0 20 9H17V19H12V12H8V19H3V9Z"/></svg>Home</a> › <span aria-current="page">What’s in the Box?</span><a class="watch" href="https://youtu.be/5RENtoZYbbA" target="_blank" rel="noopener">▶ Watch on YouTube</a></nav><!--end-studio--><nav><a href="https://skyetoonsstudio.github.io/">← Learning Center</a><a class="watch" href="https://youtu.be/5RENtoZYbbA">▶ Watch the song</a></nav><main><a class="poster" href="Color.html"><img src="Pin.png" alt="Light the train & color Star"></a><div><b>MATH ADVENTURES • AGES 4–7</b><h1>What’s in the Box?</h1><p>The moon train has seven windows. Some already glow. Can you find the lights hidden in Star’s red box?</p><a class="link" href="Color.html">Light the train & color Star</a><h2>3 free printable pages</h2><a class="link" href="Box-Letter.pdf">US Letter PDF</a><a class="link" href="Box-A4.pdf">A4 PDF</a></div></main><aside><b>Little Problem Solvers • Try it at home</b><p>Lay out seven spoons. Ask your child to close their eyes while you hide a few under a towel. Count the spoons in sight. How many are hiding? Lift the towel to check, then switch roles.</p><b>The missing addend</b><p>An addend is a number we add. In 3 + □ = 7, count on from three to seven. Four steps fill the box.</p></aside><!--catalog-start--><script type="application/json" id="studio-record">{"slug": "whats-in-the-box", "title": "What’s in the Box?", "topic": "The missing addend", "category": "Counting", "summary": "The moon train has seven windows. Some already glow. Can you find the lights hidden in Star’s red box?", "song": "https://youtu.be/5RENtoZYbbA", "assets": "whats-in-the-box/", "pdf": ["Box-Letter.pdf", "Box-A4.pdf"], "cast": ["Sound Garden Star"], "lesson": {"ages": [4, 7], "level": "Practice", "seasons": [], "skill": "Addition", "goal": ["Find the missing number that makes seven.", "Encuentra el número que falta para sumar siete."], "es": "Descubre cuántas luces esconde la caja de Estrella y colorea el tren.", "hands": ["Count seven spoons. Cover some with a towel. How many are hidden? Lift the towel to check.", "Cuenta siete cucharas. Tapa algunas con una toalla. ¿Cuántas hay debajo? Levanta la toalla para comprobarlo."]}, "tags": ["math", "addition", "suma", "missing number", "unknown", "additive identity", "seven", "train", "tren", "caja"], "order": 14}</script><div id="also-try" aria-label="Related activities" role="region" style="max-width:900px;margin:24px auto;padding:16px;background:#edf6ff;color:#172957;border-radius:20px;font:700 18px system-ui;text-align:left">
+You might also like
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"></div></div>
+<style>@media print{#also-try{display:none}}</style>
+<script>
+(async()=>{
+ const slug="whats-in-the-box"
+ const hash=location.hash.startsWith('#from=')?location.hash:''
+ if(hash){
+  const back=new URLSearchParams(hash.slice(1)).get('from')||''
+  for(const a of document.links){
+   const path=a.getAttribute('href')
+   if(path==='https://skyetoonsstudio.github.io/'){a.hash=back;a.textContent='← Back to results'}
+   if(['index.html','Color.html'].includes(path))a.hash=hash
+  }
+ }
+ let data
+ if(location.protocol!=='file:')try{
+  const r=await fetch('../catalog.json',{cache:'no-cache'})
+  if(r.ok){const d=await r.json();if(d.version===1&&Array.isArray(d.activities))data=d}
+ }catch{}
+ if(!data){
+  const file=document.createElement('script')
+  data=await new Promise(resolve=>{
+   file.onload=()=>resolve(window.offlineLibrary)
+   file.onerror=()=>resolve(null)
+   file.src='../offline.js'
+   document.head.append(file)
+  })
+ }
+ if(!data){document.getElementById('also-try').hidden=true;return}
+ const list=data.activities,here=list.find(x=>x.slug===slug)
+ const score=x=>4*(x.category===here.category)+2*x.cast.filter(n=>here.cast.includes(n)).length+x.tags.filter(n=>here.tags.includes(n)).length
+ const box=document.querySelector('#also-try div')
+ if(!here||list.length<2){box.parentElement.hidden=true;return}
+ for(const x of list.filter(x=>x.slug!==slug&&/^[a-z0-9-]+$/.test(x.slug)).sort((a,b)=>score(b)-score(a)||b.order-a.order).slice(0,3)){
+  const a=document.createElement('a')
+  a.href='../'+x.slug+'/index.html'+hash
+  a.style='display:flex;flex:1 1 210px;align-items:center;gap:10px;background:white;border-radius:14px;padding:10px;color:#172957;font:700 16px system-ui;text-decoration:none'
+  const pic=document.createElement('span')
+  pic.style='display:block;flex:none;width:76px;height:44px;overflow:hidden;border-radius:8px'
+  const img=new Image();img.loading='lazy';img.alt='';img.src='../'+x.assets+'Pin.png';img.style='display:block;width:100%;height:auto;margin:0;transform:translateY('+(x.slug==='mix-it-up'?-13.5:-10.55)+'%)'
+  pic.append(img);a.append(pic,x.title);box.append(a)
+ }
+})()
+</script>
+<!--catalog-end--></body></html>
