@@ -181,6 +181,8 @@ function makeSearch(catalog,clean){
   const fields=[main,clean([x.category,x.topic,...x.cast,...x.cast.flatMap(n=>catalog.characters[n]||[])].join(' ')),clean([...x.tags,x.lesson?.es,x.lesson?.skill,...(x.lesson?.seasons||[]),x.lesson?.hands?'Montessori':''].join(' ')),clean(x.summary+' printable coloring pages game song')]
   return [x,fields.map(tokens)]
  }))
+ // Only correct unknown words. Math and match are distinct.
+ const known=new Set([...index.values()].flat(2))
  function near(a,b){
   if(a.length<4||b.length<4||Math.abs(a.length-b.length)>1)return false
   if(a.length>b.length)return near(b,a)
@@ -194,7 +196,7 @@ function makeSearch(catalog,clean){
   if(word.startsWith(term))return 85
   if(synonyms.get(term)?.includes(word))return 72
   if(term.length>=3&&word.includes(term))return 57
-  if(near(term,word))return 34
+  if(!known.has(term)&&near(term,word))return 34
   return 0
  }
  function rank(x,query){
