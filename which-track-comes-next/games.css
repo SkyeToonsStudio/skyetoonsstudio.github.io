@@ -1,0 +1,67 @@
+.game .ml-tray{max-width:760px;margin:0 auto;padding:clamp(10px,2.8vw,24px);font-family:inherit;font-size:17px;line-height:1.3;text-align:center;background:linear-gradient(165deg,#d6f8fb,#f4f8fc);border:2px solid #91c4ce;border-radius:27px;color:#163351;box-shadow:inset 0 -5px #c4e1ec}
+.game .ml-top,.game .ml-row,.game .ml-holes,.game .ml-state{display:flex;justify-content:center;align-items:center;gap:10px}
+.game .ml-top{justify-content:space-between;font-weight:800}
+.game .ml-tray button{display:flex;flex-direction:column;align-items:center;justify-content:center;font:inherit;font-weight:750;color:#18344f;min-width:0;min-height:49px;padding:8px;border:2px solid #a0cdd9;border-radius:17px;background:#fff;box-shadow:0 4px #a0cdd9;touch-action:manipulation;cursor:pointer;letter-spacing:normal;line-height:1.2;margin:0;overflow-wrap:anywhere;transition:transform .12s ease}
+.game .ml-tray button:focus-visible{outline:4px solid #693ab3;outline-offset:3px}
+.game .ml-tray button:active:not(:disabled){transform:translateY(3px);box-shadow:none}
+.game .ml-tray button:disabled{cursor:default;opacity:.56;background:#d2eedf}
+.game .ml-tray button[aria-pressed=true],.game .ml-tray button[data-choice=check],.game .ml-tray button[data-choice=align]:enabled{background:#ffeb99;border-color:#c58c1b;box-shadow:0 4px #c58c1b}
+.game .ml-tray svg{display:block;width:100%;max-width:128px;height:auto;overflow:visible;margin:0 auto}
+.game .ml-tray .ml-row{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));margin:13px auto;align-items:stretch;gap:clamp(5px,1vw,13px)}
+.game .ml-tray .ml-top button,.game .ml-tray .ml-reset{border-radius:30px;padding:10px 18px;font-size:16px}
+.game .ml-tray .ml-reset{display:inline-flex;color:white;background:#16655e;border:0;box-shadow:0 4px #0b413d}
+.game .ml-tray .ml-task{font-size:clamp(22px,4vw,32px);font-weight:900;line-height:1.1;margin:13px auto 0}
+.game .ml-tray .ml-hint{font-size:17px;line-height:1.35;margin:9px auto 16px;color:#22516a}
+.game .ml-tray .ml-feedback{min-height:28px;font-weight:bold;font-size:18px;color:#12524e;margin:12px auto}
+.game .ml-slot,.game .ml-holes b{background:#e7f8fb;border-radius:16px;display:flex;align-items:center;justify-content:center;min-height:55px;font-weight:bold;border:2px dashed #629cb0}
+.game .ml-tray .ml-finish svg{width:130px;padding:8px;max-width:100%;border:4px solid #fbc65a;background:#fff8da;border-radius:50%}
+.game .ml-holes{background:#efe1ba;padding:13px;border:2px solid #c49749;border-radius:18px}
+.game .ml-holes b{width:46px;min-height:46px;border-radius:50%;background:#fff6d5;border-color:#a27521}
+.game .ml-holes b.ml-punch{background:#156764;color:#fff;border:2px solid #053b46}
+.game .ml-tray .ml-bridge{position:relative}
+.game .ml-tray .ml-bridge>svg{max-width:100%}
+.game .ml-tray .ml-bridge button{position:absolute;width:21%;height:32%;min-height:42px;background:#fffde2ed;border:2px dashed #734d13;font-size:24px;box-shadow:none;top:6%;left:14%;padding:0}
+.game .ml-tray .ml-bridge button[data-choice="1"]{top:57%}
+.game .ml-tray .ml-bridge button[data-choice="2"]{top:42%;left:63%}
+.game .ml-tray .ml-bridge button svg{max-height:100%}
+.game .ml-tray .ml-print,.game .ml-tray .ml-state{background:linear-gradient(130deg,#fff,#e2f2ff);border:2px solid #b9def0;border-radius:20px;padding:7px}
+.game .ml-tray .ml-print svg{max-width:105px}
+.game .ml-tray.ml-n5 .ml-row button{padding:5px;font-size:clamp(13px,3vw,17px)}
+.game .ml-tray .ml-pack{background:#df9562;border:3px solid #845145;padding:5px 8px;border-radius:19px}
+.game .ml-tray .ml-pack .ml-row{margin:3px auto}
+.game .ml-tray .ml-pack .ml-slot{background:#fff5d8;color:#764934;border-color:#ae7135}
+.game .ml-tray .ml-pack .ml-add{border-color:#00788c;background:#e3fcff}
+.game .ml-n3 .ml-row:first-of-type button,.game .ml-n6 .ml-row button{padding:3px}
+.game .ml-tray .ml-snow button{margin:auto;padding:10px 25px}
+.game .ml-tray .ml-snow svg{max-width:68px}
+.game .ml-tray.ml-n8 button:disabled{opacity:1}
+.game .ml-tray.ml-n8 .ml-row button svg{max-width:87px}
+.game .ml-tray .ml-state{flex-direction:column}
+.game .ml-tray.ml-n9 .ml-state svg{max-width:105px}
+.game .ml-tray.ml-n10 .ml-slot{aspect-ratio:1}
+.game .ml-tray.ml-n10 .ml-row button span{text-transform:capitalize}
+@media(max-width:480px){
+.game .ml-tray .ml-row button{padding:5px 2px;font-size:15px}
+.game .ml-tray .ml-row[style*="cols:6"]{gap:3px}
+.game .ml-tray .ml-row[style*="cols:6"] button{border-radius:9px;padding:2px 0;min-height:50px}
+.game .ml-tray .ml-row[style*="cols:4"] button{font-size:13px;padding:5px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+.game .ml-tray .ml-finish svg,.game .ml-tray .ml-state svg{animation:ml-lift .32s ease-out}
+@keyframes ml-lift{from{transform:translateY(8px) scale(.9);opacity:.35}to{transform:none;opacity:1}}
+}
+.game .ml-tray [data-choice=next]{margin:16px auto 0;background:#ffda64;color:#18344f;border-color:#b97a0a;box-shadow:0 4px #b97a0a;padding:9px 25px}
+.game .ml-tray .ml-locked button{cursor:default}
+.game .ml-tray.ml-n10 .ml-finish svg,.game .ml-tray.ml-n8 .ml-finish svg{width:100%;border:0;background:none}
+
+.game .ml-n6{background:linear-gradient(160deg,#f7fcff,#c6f1ff);border:3px solid #6bbccb}
+.game .ml-n6 .ml-pack{background:linear-gradient(#ffcb6b,#a04720);box-shadow:0 6px 0 #71301c;padding:8px;border:3px solid #793219}
+.game .ml-n6 .ml-pack .ml-slot{background:#fff3c8;color:#623113;aspect-ratio:1;min-height:0;font-size:clamp(18px,4vw,30px);border:2px dashed #bd792d}
+.game .ml-n6 .ml-pack .taken{background:linear-gradient(#5a2131,#962e29);border:2px solid #ffa844}
+.game .ml-n6 .ml-pack .near6{background:#96f9cd;outline:4px solid #00755a}
+.game .ml-n6 [data-fruit]{touch-action:none;user-select:none;cursor:grab;padding:0;aspect-ratio:1;background:#fffefa}
+.game .ml-n6 [data-fruit]:disabled{color:#098271;background:#b3e3eb;opacity:.75}
+.game .ml-n6 .fruit6{width:100%;height:auto;pointer-events:none}
+.game .ml-n3 button:is([data-choice=bell],[data-choice=drum]){touch-action:none;cursor:grab;user-select:none}.game .ml-n3 .ml-slot.near6{background:#acffdf;outline:4px solid #006a60}svg.drag6{height:auto}.drag6{position:fixed;pointer-events:none;transform:translate(-50%,-50%);width:clamp(55px,13vw,118px);z-index:9999;filter:drop-shadow(0px 7px 5px #08132666)}
+.game .ml-n6 [data-choice=check]{color:white;background:#076760}
+.game .ml-tray.ml-n6 button[data-choice=check]{color:#fff;background:#076760;border-color:#03524b;box-shadow:0 4px #034d47}
