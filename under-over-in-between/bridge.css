@@ -1,0 +1,20 @@
+.game .ml-tray.ml-n4{background:linear-gradient(#16345b,#081934);color:white;border:2px solid #fbd588;box-shadow:0 6px 20px #10204833}
+.game .ml-n4 :is(.ml-hint,.ml-feedback,.ml-task){color:#fff4c4}
+.game .ml-n4 .ml-bridge{position:relative;overflow:hidden;border-radius:18px;border:2px solid #eabc63;isolation:isolate}
+.ml-bridge .snow{width:100%;display:block;pointer-events:none}
+.game .ml-n4 .ml-bridge button[data-choice]{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);left:25%;top:21%;width:21%;height:27%;min-height:40px;min-width:46px;background:none;border:0;box-shadow:none;border-radius:30px;margin:0;padding:0;z-index:3}
+.game .ml-n4 .ml-bridge button[data-choice="1"]{top:75%}
+.game .ml-n4 .ml-bridge button[data-choice="2"]{top:60%;left:75%}
+.ml-bridge button i{height:79%;aspect-ratio:1;border-radius:50%;box-sizing:border-box;border:3px dashed #ffefad;box-shadow:0 0 0 3px #75421099,0 0 16px 3px #ffce65,inset 0 0 10px #ffbd4a;background:#12234e88;pointer-events:none}
+.ml-bridge button:is(:hover,:focus-visible,.lit) i{background:#21d4b0c9;border-color:white}
+.ml-bridge .pass,.ticketdock img,.passGhost{width:100%;filter:drop-shadow(0 4px 3px #0008);pointer-events:none}
+.ticketdock{margin:12px auto;color:#fff;display:flex;justify-content:center;align-items:center;gap:16px;font-weight:bold}
+.ticketdock img{width:20%;touch-action:none;pointer-events:auto;cursor:grab}
+.passGhost{position:fixed;z-index:99999;transform:translate(-50%,-50%) rotate(-7deg)}
+
+.game .ml-n4 .ml-bridge button[data-choice="2"]{top:80%;left:76%}
+.solved04 .ml-bridge i{visibility:hidden}
+.solved04 .pass{filter:drop-shadow(0 0 6px #ffec90) drop-shadow(0 4px 3px #001535aa)}
+.answer04{font-size:clamp(22px,4vw,36px);font-weight:900;color:#9effed;line-height:1.25;margin:15px 0}
+.game .ml-n4:has(.answer04) .ml-feedback{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+.game .ml-tray.ml-n4 .ml-reset{display:flex;width:fit-content;margin:19px auto 0;justify-content:center}

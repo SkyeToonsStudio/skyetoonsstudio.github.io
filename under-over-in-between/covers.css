@@ -1,0 +1,7 @@
+
+.hero{grid-template-columns:1fr 1.1fr;gap:0;padding:0 18px 0 0}
+.hero .media{display:block;border-radius:16px;overflow:hidden;border:2px solid #ffdc83;box-shadow:0 5px 12px #04173e55;margin:18px 0}
+.hero .media img{width:100%;height:auto;display:block}
+.hero .btn{background:#91f1df;color:#092641}
+.hero .media:focus-visible{outline:4px solid white;outline-offset:3px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:0}.hero .media{margin:0;border:0;border-radius:0}}
